@@ -31,6 +31,7 @@ jobs:
       - run: rustup toolchain install ${{ matrix.toolchain }} --profile minimal --no-self-update
       - run: cargo +${{ matrix.toolchain }} test --workspace --locked --all-features
       - run: cargo +${{ matrix.toolchain }} run --locked -p tfb-verification
+      - run: cargo +${{ matrix.toolchain }} run --locked -p tfb-verification --example research
 
   quality:
     runs-on: ubuntu-latest

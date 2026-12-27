@@ -1,5 +1,9 @@
 # Changelog
 
+## tfb-backtest 0.1.0
+
+Next-open replay, integer costs, portfolio accounting and reproducibility checks. See the [package guide](crates/tfb-backtest/README.md).
+
 ## tfb-validation 0.1.0
 
 Time-series validation, purging, embargoes and look-ahead audits. See the [package guide](crates/tfb-validation/README.md).

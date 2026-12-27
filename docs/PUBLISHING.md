@@ -1,12 +1,23 @@
 # Publishing and maintaining the Rust libraries
 
-GitHub stores the code, documentation and review history. **crates.io** is where Cargo finds a package by name. **docs.rs** builds searchable API documentation after a registry upload. One GitHub repository can serve all three packages.
+GitHub stores the code, documentation and review history. **crates.io** is where Cargo finds a package by name. **docs.rs** builds searchable API documentation after a registry upload. All eight packages share this repository.
 
 The GitHub workflow runs tests and packages code. Only the three commands in step 4 upload to crates.io. The first release uses version `0.1.0`. For later releases, start with step 6 and substitute the new version throughout this guide. Never republish a version that already exists.
 
 ## Package releases after Phase 1
 
 Run the workspace checks below, benchmark the selected crate with `cargo bench -p PACKAGE --bench throughput` and inspect its package file list. Use the single-package dry run and publication commands with the intended package name. Verify the installation and documentation and tag each release separately, for example `tfb-ta-v0.1.0`. The steps below illustrate the original three-package release.
+
+Publish dependencies before consumers. The first three crates are followed by `tfb-ta`, `tfb-actions`, `tfb-performance`, `tfb-validation` and `tfb-backtest`. The simulator depends on the performance library. Confirm each new version is available in the registry before building its dependents.
+
+```powershell
+$package = "tfb-backtest"
+cargo run --locked -p tfb-verification --example research
+cargo package --locked --list -p $package
+cargo publish --locked --registry crates-io --dry-run -p $package
+```
+
+After reviewing CI and checking the version is new, remove `--dry-run` to upload the selected crate. In a fresh project run `cargo add PACKAGE@=VERSION` and test the published code. Share the package's link in the [workspace index](../README.md) and the corresponding docs.rs link. Verify that the example and the public function pages load before announcing it.
 
 ## 1. Get the repository
 

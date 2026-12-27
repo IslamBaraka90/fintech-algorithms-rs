@@ -140,6 +140,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tfb-backtest"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "tfb-performance",
+ "tfb-types",
+]
+
+[[package]]
 name = "tfb-indicators"
 version = "0.1.0"
 dependencies = [
@@ -201,6 +211,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tfb-actions",
+ "tfb-backtest",
  "tfb-indicators",
  "tfb-market-data",
  "tfb-performance",

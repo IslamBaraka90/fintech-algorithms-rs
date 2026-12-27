@@ -7,6 +7,7 @@
 
 | Package | What you get | API reference | Examples |
 |---|---|---|---|
+| [tfb-backtest](https://crates.io/crates/tfb-backtest) | Next-open replay, integer costs, portfolio accounting and reproducibility checks | [docs.rs](https://docs.rs/tfb-backtest/latest/tfb_backtest/) | [Guide](crates/tfb-backtest/README.md) |
 | [tfb-validation](https://crates.io/crates/tfb-validation) | Time-series validation, purging, embargoes and look-ahead audits | [docs.rs](https://docs.rs/tfb-validation/latest/tfb_validation/) | [Guide](crates/tfb-validation/README.md) |
 | [tfb-performance](https://crates.io/crates/tfb-performance) | Simple and compounded returns, volatility and drawdowns | [docs.rs](https://docs.rs/tfb-performance/latest/tfb_performance/) | [Guide](crates/tfb-performance/README.md) |
 | [tfb-actions](https://crates.io/crates/tfb-actions) | Split and dividend adjustments, historical constituents and event reconciliation | [docs.rs](https://docs.rs/tfb-actions/latest/tfb_actions/) | [Guide](crates/tfb-actions/README.md) |
@@ -34,6 +35,16 @@ A synthetic rule checks whether the third close exceeds the three-day average. A
 
 The second row uses future information. [Read the Rust replay](verification/src/main.rs) to see how the two timestamps prevent this. The example is educational. It simulates a single decision and sends no orders.
 
+## Run all eight packages together
+
+```sh
+cargo run --locked -p tfb-verification --example research
+```
+
+The [research replay](verification/examples/research.rs) puts five historical closes on a common split basis. A doji and a three-period average trigger a synthetic order. The simulator buys two shares at 105 cents, sells at 108, and records the late correction after the exit. The ending balance is 1,006 cents from 1,000 with zero costs. The timing and account checks run with the example.
+
+The [catalog](docs/ALGORITHMS.md) covers 36 existing algorithms with 2,262 reference cases. The simulator adds a new execution model with separate accounting and causality tests.
+
 ## Add a package to your own Rust project
 
 From the directory containing your project's `Cargo.toml`, choose the packages you need.
@@ -43,6 +54,7 @@ cargo add tfb-ta
 cargo add tfb-actions
 cargo add tfb-performance
 cargo add tfb-validation
+cargo add tfb-backtest
 cargo add tfb-indicators
 cargo add tfb-market-data
 cargo add tfb-types

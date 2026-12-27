@@ -72,6 +72,10 @@ Each article links to the corresponding lesson at The Fintech Builder. Each case
 | D40-F01-A06 | [embargo](https://thefintechbuilder.com/model-validation-and-backtesting/time-aware-validation/embargo/) | `audit_embargo` | [43](../verification/vectors/D40-F01-A06.jsonl) |
 | D40-F02-A01 | [look ahead bias test](https://thefintechbuilder.com/model-validation-and-backtesting/bias-controls/look-ahead-bias-test/) | `audit_look_ahead` | [41](../verification/vectors/D40-F02-A01.jsonl) |
 
+## [tfb-backtest](../crates/tfb-backtest/README.md)
+
+This Rust simulator is new. Its five responsibilities are ordered bar replay, next-open fills, fee and slippage modeling, cash and position accounting, and reproducibility checks. The [independent tests](../crates/tfb-backtest/tests/contracts.rs) include a second cash ledger, prefix comparisons at every close and a late correction that would otherwise invent a trade. See the [combined example](../verification/examples/research.rs) for an end-to-end run.
+
 ## Read a replay
 
 Use `cargo run --locked -p tfb-verification`. [Source](../verification/src/main.rs)
