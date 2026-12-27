@@ -1,0 +1,29 @@
+[package]
+name = "tfb-validation"
+description = "Expanding, rolling and walk-forward evaluations, purged folds, embargo audits and look-ahead checks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/tfb-validation/latest/tfb_validation/"
+homepage.workspace = true
+authors.workspace = true
+readme = "README.md"
+keywords = ["finance", "fintech", "backtesting", "validation", "timeseries"]
+categories = ["finance", "algorithms"]
+
+[dependencies]
+tfb-types.workspace = true
+serde.workspace = true
+num-bigint.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[[bench]]
+name = "throughput"
+harness = false
+
+[lints]
+workspace = true

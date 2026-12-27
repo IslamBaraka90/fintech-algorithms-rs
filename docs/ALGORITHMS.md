@@ -61,6 +61,17 @@ Each article links to the corresponding lesson at The Fintech Builder. Each case
 | D00-F11-A01 | [volatility and annualized volatility](https://thefintechbuilder.com/financial-mathematics-statistics-and-data-foundations/financial-risk-and-performance-statistics/volatility-and-annualized-volatility/) | `volatility` | [20](../verification/vectors/D00-F11-A01.jsonl) |
 | D00-F11-A03 | [drawdown and maximum drawdown](https://thefintechbuilder.com/financial-mathematics-statistics-and-data-foundations/financial-risk-and-performance-statistics/drawdown-and-maximum-drawdown/) | `drawdown` | [20](../verification/vectors/D00-F11-A03.jsonl) |
 
+## [tfb-validation](../crates/tfb-validation/README.md)
+
+| Topic | Lesson | Rust function | Cases |
+|---|---|---|---:|
+| D40-F01-A01 | [expanding window backtest](https://thefintechbuilder.com/model-validation-and-backtesting/time-aware-validation/expanding-window-backtest/) | `expanding_backtest` | [39](../verification/vectors/D40-F01-A01.jsonl) |
+| D40-F01-A02 | [rolling window backtest](https://thefintechbuilder.com/model-validation-and-backtesting/time-aware-validation/rolling-window-backtest/) | `rolling_backtest` | [36](../verification/vectors/D40-F01-A02.jsonl) |
+| D40-F01-A03 | [walk forward optimization](https://thefintechbuilder.com/model-validation-and-backtesting/time-aware-validation/walk-forward-optimization/) | `walk_forward` | [41](../verification/vectors/D40-F01-A03.jsonl) |
+| D40-F01-A04 | [purged k fold cross validation](https://thefintechbuilder.com/model-validation-and-backtesting/time-aware-validation/purged-k-fold-cross-validation/) | `purged_folds` | [37](../verification/vectors/D40-F01-A04.jsonl) |
+| D40-F01-A06 | [embargo](https://thefintechbuilder.com/model-validation-and-backtesting/time-aware-validation/embargo/) | `audit_embargo` | [43](../verification/vectors/D40-F01-A06.jsonl) |
+| D40-F02-A01 | [look ahead bias test](https://thefintechbuilder.com/model-validation-and-backtesting/bias-controls/look-ahead-bias-test/) | `audit_look_ahead` | [41](../verification/vectors/D40-F02-A01.jsonl) |
+
 ## Read a replay
 
 Use `cargo run --locked -p tfb-verification`. [Source](../verification/src/main.rs)

@@ -1,5 +1,9 @@
 # Changelog
 
+## tfb-validation 0.1.0
+
+Time-series validation, purging, embargoes and look-ahead audits. See the [package guide](crates/tfb-validation/README.md).
+
 ## tfb-performance 0.1.0
 
 Simple and compounded returns, volatility and drawdowns. See the [package guide](crates/tfb-performance/README.md).
