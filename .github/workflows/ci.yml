@@ -41,6 +41,7 @@ jobs:
           persist-credentials: false
       - run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy --no-self-update
       - run: cargo +stable fmt --all -- --check
+      - run: rustfmt +stable --edition 2024 --check verification/lessons/*.rs
       - run: cargo +stable clippy --workspace --all-features --all-targets --locked -- -D warnings
       - run: cargo +stable doc --workspace --no-deps --all-features --locked
       - run: cargo +stable test --workspace --release --locked --all-features

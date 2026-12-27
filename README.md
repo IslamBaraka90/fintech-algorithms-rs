@@ -45,6 +45,10 @@ The [research replay](verification/examples/research.rs) puts five historical cl
 
 The [catalog](docs/ALGORITHMS.md) covers 36 existing algorithms with 2,262 reference cases. The simulator adds a new execution model with separate accounting and causality tests.
 
+## Try an individual lesson
+
+Each of the [36 runnable programs](verification/lessons) fits into `src/main.rs` in a new Cargo project. The [catalog](docs/ALGORITHMS.md) maps lesson names to functions. For example, `sma` uses `tfb-indicators`. When a program uses `serde_json` to read structured inputs, also run `cargo add serde_json`. The suite runs in CI with `cargo test -p tfb-verification --test lessons`.
+
 ## Add a package to your own Rust project
 
 From the directory containing your project's `Cargo.toml`, choose the packages you need.
