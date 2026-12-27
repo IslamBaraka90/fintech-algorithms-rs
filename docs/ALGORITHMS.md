@@ -52,6 +52,15 @@ Each article links to the corresponding lesson at The Fintech Builder. Each case
 | D02-F04-A01 | [historical constituent reconstruction](https://thefintechbuilder.com/corporate-actions-and-security-master-data/point-in-time-universe/historical-constituent-reconstruction/) | `historical_constituents` | [6](../verification/vectors/D02-F04-A01.jsonl) |
 | D02-F04-A05 | [corporate action status and effective date reconciliation](https://thefintechbuilder.com/corporate-actions-and-security-master-data/point-in-time-universe/corporate-action-status-and-effective-date-reconciliation/) | `reconcile_corporate_action` | [92](../verification/vectors/D02-F04-A05.jsonl) |
 
+## [tfb-performance](../crates/tfb-performance/README.md)
+
+| Topic | Lesson | Rust function | Cases |
+|---|---|---|---:|
+| D00-F02-A06 | [simple return](https://thefintechbuilder.com/financial-mathematics-statistics-and-data-foundations/financial-arithmetic-time-value-and-returns/simple-return/) | `simple_return` | [21](../verification/vectors/D00-F02-A06.jsonl) |
+| D00-F02-A08 | [holding period return](https://thefintechbuilder.com/financial-mathematics-statistics-and-data-foundations/financial-arithmetic-time-value-and-returns/holding-period-return/) | `holding_period_return` | [15](../verification/vectors/D00-F02-A08.jsonl) |
+| D00-F11-A01 | [volatility and annualized volatility](https://thefintechbuilder.com/financial-mathematics-statistics-and-data-foundations/financial-risk-and-performance-statistics/volatility-and-annualized-volatility/) | `volatility` | [20](../verification/vectors/D00-F11-A01.jsonl) |
+| D00-F11-A03 | [drawdown and maximum drawdown](https://thefintechbuilder.com/financial-mathematics-statistics-and-data-foundations/financial-risk-and-performance-statistics/drawdown-and-maximum-drawdown/) | `drawdown` | [20](../verification/vectors/D00-F11-A03.jsonl) |
+
 ## Read a replay
 
 Use `cargo run --locked -p tfb-verification`. [Source](../verification/src/main.rs)

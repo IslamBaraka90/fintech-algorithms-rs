@@ -7,6 +7,7 @@
 
 | Package | What you get | API reference | Examples |
 |---|---|---|---|
+| [tfb-performance](https://crates.io/crates/tfb-performance) | Simple and compounded returns, volatility and drawdowns | [docs.rs](https://docs.rs/tfb-performance/latest/tfb_performance/) | [Guide](crates/tfb-performance/README.md) |
 | [tfb-actions](https://crates.io/crates/tfb-actions) | Split and dividend adjustments, historical constituents and event reconciliation | [docs.rs](https://docs.rs/tfb-actions/latest/tfb_actions/) | [Guide](crates/tfb-actions/README.md) |
 | [tfb-ta](https://crates.io/crates/tfb-ta) | Candlestick patterns, confirmed pivots and rolling support and resistance | [docs.rs](https://docs.rs/tfb-ta/latest/tfb_ta/) | [Guide](crates/tfb-ta/README.md) |
 | [tfb-types](https://crates.io/crates/tfb-types) | Instrument and series identity, price basis, timestamps, trades, quotes, bars and errors | [docs.rs](https://docs.rs/tfb-types/latest/tfb_types/) | [Checked inputs](crates/tfb-types/README.md#validate-inputs) |
@@ -39,6 +40,7 @@ From the directory containing your project's `Cargo.toml`, choose the packages y
 ```sh
 cargo add tfb-ta
 cargo add tfb-actions
+cargo add tfb-performance
 cargo add tfb-indicators
 cargo add tfb-market-data
 cargo add tfb-types

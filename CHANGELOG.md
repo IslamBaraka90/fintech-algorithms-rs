@@ -1,5 +1,9 @@
 # Changelog
 
+## tfb-performance 0.1.0
+
+Simple and compounded returns, volatility and drawdowns. See the [package guide](crates/tfb-performance/README.md).
+
 ## tfb-actions 0.1.0
 
 Split and dividend adjustments, historical constituents and event reconciliation. See the [package guide](crates/tfb-actions/README.md).
