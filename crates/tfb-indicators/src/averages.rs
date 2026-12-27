@@ -27,7 +27,10 @@ impl Sma {
         }
         self.values.push_back(x);
         self.sum = next;
-        Ok((self.values.len() == self.window).then(|| self.sum / self.window as f64))
+        if self.values.len() < self.window {
+            return Ok(None);
+        }
+        Ok(Some(self.sum / self.window as f64))
     }
     /// Drop history while preserving the window length.
     pub fn reset(&mut self) {
