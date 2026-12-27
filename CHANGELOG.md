@@ -1,5 +1,9 @@
 # Changelog
 
+## tfb-ta 0.1.0
+
+Candlestick patterns, confirmed pivots and rolling support and resistance. See the [package guide](crates/tfb-ta/README.md).
+
 ## 0.1.0 · 2026-12-27
 
 - Introduced shared types and validation for trades, quotes, price series and observation times.

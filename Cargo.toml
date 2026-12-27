@@ -12,6 +12,7 @@ repository = "https://github.com/IslamBaraka90/fintech-algorithms-rs"
 authors = ["The Fintech Builder"]
 
 [workspace.dependencies]
+tfb-ta = { path = "crates/tfb-ta", version = "0.1.0" }
 tfb-types = { path = "crates/tfb-types", version = "0.1.0" }
 tfb-market-data = { path = "crates/tfb-market-data", version = "0.1.0" }
 tfb-indicators = { path = "crates/tfb-indicators", version = "0.1.0" }

@@ -4,6 +4,10 @@ GitHub stores the code, documentation and review history. **crates.io** is where
 
 The GitHub workflow runs tests and packages code. Only the three commands in step 4 upload to crates.io. The first release uses version `0.1.0`. For later releases, start with step 6 and substitute the new version throughout this guide. Never republish a version that already exists.
 
+## Package releases after Phase 1
+
+Run the workspace checks below, benchmark the selected crate with `cargo bench -p PACKAGE --bench throughput` and inspect its package file list. Use the single-package dry run and publication commands with the intended package name. Verify the installation and documentation and tag each release separately, for example `tfb-ta-v0.1.0`. The steps below illustrate the original three-package release.
+
 ## 1. Get the repository
 
 Install [Rust with rustup](https://rustup.rs/) and [Git](https://git-scm.com/downloads). On Windows, install the C++ build tools when the Rust installer prompts for the MSVC linker. The libraries themselves are Rust. Open PowerShell.

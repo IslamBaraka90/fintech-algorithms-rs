@@ -3,10 +3,11 @@
 [![Rust checks](https://github.com/IslamBaraka90/fintech-algorithms-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/IslamBaraka90/fintech-algorithms-rs/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-257766)](LICENSE)
 
-**Three Rust libraries for checking market data and computing technical indicators.** Trace a corrected price from its original timestamp to its effect on a signal. Each package can be added separately. All calculations, tests and examples run in Rust.
+**Rust libraries for market data, technical analysis and reproducible research.** Trace a corrected price from its original timestamp to its effect on a signal. Each package can be added separately. All calculations, tests and examples run in Rust.
 
 | Package | What you get | API reference | Examples |
 |---|---|---|---|
+| [tfb-ta](https://crates.io/crates/tfb-ta) | Candlestick patterns, confirmed pivots and rolling support and resistance | [docs.rs](https://docs.rs/tfb-ta/latest/tfb_ta/) | [Guide](crates/tfb-ta/README.md) |
 | [tfb-types](https://crates.io/crates/tfb-types) | Instrument and series identity, price basis, timestamps, trades, quotes, bars and errors | [docs.rs](https://docs.rs/tfb-types/latest/tfb_types/) | [Checked inputs](crates/tfb-types/README.md#validate-inputs) |
 | [tfb-market-data](https://crates.io/crates/tfb-market-data) | Eight algorithms for bars, data quality, revisions and corporate actions | [docs.rs](https://docs.rs/tfb-market-data/latest/tfb_market_data/) | [Market data guide](crates/tfb-market-data/README.md) |
 | [tfb-indicators](https://crates.io/crates/tfb-indicators) | Eight indicators with aligned batch results and resettable streams | [docs.rs](https://docs.rs/tfb-indicators/latest/tfb_indicators/) | [Indicator conventions](crates/tfb-indicators/README.md#conventions) |
@@ -35,12 +36,13 @@ The second row uses future information. [Read the Rust replay](verification/src/
 From the directory containing your project's `Cargo.toml`, choose the packages you need.
 
 ```sh
+cargo add tfb-ta
 cargo add tfb-indicators
 cargo add tfb-market-data
 cargo add tfb-types
 ```
 
-Use Rust 1.85 or later. Both algorithm crates depend on `tfb-types`. Add it directly when importing it by name. Commit your application's `Cargo.lock` to keep the same dependency versions across builds.
+Use Rust 1.85 or later. Shared price types are in `tfb-types`. Add it directly when importing it by name. Commit your application's `Cargo.lock` to keep the same dependency versions across builds.
 
 ```rust
 use tfb_indicators::sma;
@@ -56,14 +58,14 @@ fn main() -> Result<(), tfb_indicators::Error> {
 
 ```sh
 cargo test --workspace --locked
-cargo test --locked --test parity
+cargo test --locked -p tfb-verification
 cargo doc --no-deps --locked -p tfb-market-data --open
 ```
 
-The fourth workspace member, `tfb-verification`, holds the replay and cross-language fixtures. It is private to the build and cannot be published to the registry. The public libraries contain only Rust code and their own tests, examples and documentation.
+The private workspace member, `tfb-verification`, holds the replay and cross-language fixtures. It is private to the build and cannot be published to the registry. The public libraries contain only Rust code and their own tests, examples and documentation.
 
-- [All 16 algorithms, article links and compatibility boundaries](docs/ALGORITHMS.md)
-- [Where the 87 reference cases came from](verification/README.md)
+- [Algorithms, article links and compatibility boundaries](docs/ALGORITHMS.md)
+- [Reference case provenance](verification/README.md)
 - [First release on crates.io and documentation sharing](docs/PUBLISHING.md)
 - [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
 

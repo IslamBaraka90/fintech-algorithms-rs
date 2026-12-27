@@ -10,6 +10,7 @@ tfb-indicators.workspace = true
 tfb-market-data.workspace = true
 
 [dev-dependencies]
+tfb-ta.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

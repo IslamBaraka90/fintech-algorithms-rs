@@ -1,8 +1,12 @@
 # How compatibility is tested
 
-Run `cargo test --locked --test parity` from the repository root. The harness checks 16 topic files, containing 87 synthetic cases. Each JSON Lines record stores the case name, ordered entry arguments and full expected result. The Rust tests require no network services, JavaScript, Python, or external data after Cargo dependencies are available.
+Run `cargo test --locked -p tfb-verification` from the repository root. The original Phase 1 harness covers 87 synthetic cases across 16 topics. Each subsequent test target names the crate it exercises. See [the full catalog](../docs/ALGORITHMS.md) for individual case counts. Each JSON Lines record stores the case name, ordered entry arguments and full expected result. The Rust tests require no network services, JavaScript, Python, or external data after Cargo dependencies are available.
 
-## Provenance
+## Phase 2 reference checks
+
+Each port uses the full results of the local TypeScript catalog entry point on synthetic topic data and additional boundary cases. The initial capture also compared these with the Python entry point (relative or absolute numeric tolerance 1e-10). When an input intentionally fails, the case checks rejection. The TypeScript npm 0.13.4 archive was also compared for D06, D08, D02 and D00. The D40 topics use the local catalog and its datasets. All runtime code and tests here are Rust. Array order, object keys, classification and readiness are checked as well as numbers. These checks establish compatibility on the named vectors, supplemented by independent Rust tests.
+
+## Phase 1 provenance
 
 The oracle is [fintech-algorithms 0.13.4](https://www.npmjs.com/package/fintech-algorithms/v/0.13.4), distributed under MIT by The Fintech Builder. Its [package archive](https://registry.npmjs.org/fintech-algorithms/-/fintech-algorithms-0.13.4.tgz) had SHA-256 `555cc6df1634f8c244a529deebf399e6f63e3e19692f8f52294b939c6df8e013`. The upstream project is [Fintech-Algorithms-Library](https://github.com/IslamBaraka90/Fintech-Algorithms-Library). The release archive pins the reference precisely.
 

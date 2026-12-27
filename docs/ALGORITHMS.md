@@ -1,4 +1,4 @@
-# Phase 1 algorithm catalog
+# Rust algorithm catalog
 
 Each article links to the corresponding lesson at The Fintech Builder. Each case count links to the captured inputs and full reference outputs. [Verification method](../verification/README.md) · [Quickstart](../README.md)
 
@@ -31,6 +31,17 @@ Each article links to the corresponding lesson at The Fintech Builder. Each case
 | D07-F04-A01 | [True range](https://thefintechbuilder.com/technical-indicators/volatility-and-channels/true-range/) | `true_range` | [7](../verification/vectors/D07-F04-A01.jsonl) | The first range is high minus low. Later ranges account for the prior close. |
 | D07-F04-A02 | [Average true range](https://thefintechbuilder.com/technical-indicators/volatility-and-channels/atr/) | `atr` | [9](../verification/vectors/D07-F04-A02.jsonl) | Seed with n true ranges, then add (range − prior ATR) / n. |
 | D07-F04-A03 | [Bollinger Bands](https://thefintechbuilder.com/technical-indicators/volatility-and-channels/bollinger-bands/) | `bollinger_bands` | [9](../verification/vectors/D07-F04-A03.jsonl) | Use the population standard deviation. Keep %B absent for zero width. |
+
+## [tfb-ta](../crates/tfb-ta/README.md)
+
+| Topic | Lesson | Rust function | Cases |
+|---|---|---|---:|
+| D06-F02-A01 | [doji](https://thefintechbuilder.com/price-action-and-candlesticks/single-candle-patterns/doji/) | `doji` | [428](../verification/vectors/D06-F02-A01.jsonl) |
+| D06-F02-A06 | [hammer](https://thefintechbuilder.com/price-action-and-candlesticks/single-candle-patterns/hammer/) | `hammer` | [428](../verification/vectors/D06-F02-A06.jsonl) |
+| D06-F03-A01 | [bullish engulfing](https://thefintechbuilder.com/price-action-and-candlesticks/two-candle-patterns/bullish-engulfing/) | `bullish_engulfing` | [428](../verification/vectors/D06-F03-A01.jsonl) |
+| D06-F03-A02 | [bearish engulfing](https://thefintechbuilder.com/price-action-and-candlesticks/two-candle-patterns/bearish-engulfing/) | `bearish_engulfing` | [428](../verification/vectors/D06-F03-A02.jsonl) |
+| D08-F01-A01 | [causal pivot detection](https://thefintechbuilder.com/geometric-chart-patterns/pivots-and-levels/causal-pivot-detection/) | `detect_causal_pivots` | [9](../verification/vectors/D08-F01-A01.jsonl) |
+| D08-F01-A10 | [rolling support and resistance](https://thefintechbuilder.com/geometric-chart-patterns/pivots-and-levels/rolling-support-and-resistance/) | `rolling_support_and_resistance` | [10](../verification/vectors/D08-F01-A10.jsonl) |
 
 ## Read a replay
 
