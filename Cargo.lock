@@ -111,6 +111,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tfb-actions"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "tfb-types",
+]
+
+[[package]]
 name = "tfb-indicators"
 version = "0.1.0"
 dependencies = [
@@ -153,6 +163,7 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
+ "tfb-actions",
  "tfb-indicators",
  "tfb-market-data",
  "tfb-ta",

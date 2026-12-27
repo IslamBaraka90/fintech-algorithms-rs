@@ -43,6 +43,15 @@ Each article links to the corresponding lesson at The Fintech Builder. Each case
 | D08-F01-A01 | [causal pivot detection](https://thefintechbuilder.com/geometric-chart-patterns/pivots-and-levels/causal-pivot-detection/) | `detect_causal_pivots` | [9](../verification/vectors/D08-F01-A01.jsonl) |
 | D08-F01-A10 | [rolling support and resistance](https://thefintechbuilder.com/geometric-chart-patterns/pivots-and-levels/rolling-support-and-resistance/) | `rolling_support_and_resistance` | [10](../verification/vectors/D08-F01-A10.jsonl) |
 
+## [tfb-actions](../crates/tfb-actions/README.md)
+
+| Topic | Lesson | Rust function | Cases |
+|---|---|---|---:|
+| D02-F01-A01 | [backward split adjustment](https://thefintechbuilder.com/corporate-actions-and-security-master-data/adjustment-factors/backward-split-adjustment/) | `backward_split_adjustment` | [13](../verification/vectors/D02-F01-A01.jsonl) |
+| D02-F01-A03 | [cash dividend total return adjustment](https://thefintechbuilder.com/corporate-actions-and-security-master-data/adjustment-factors/cash-dividend-total-return-adjustment/) | `cash_dividend_adjustment` | [20](../verification/vectors/D02-F01-A03.jsonl) |
+| D02-F04-A01 | [historical constituent reconstruction](https://thefintechbuilder.com/corporate-actions-and-security-master-data/point-in-time-universe/historical-constituent-reconstruction/) | `historical_constituents` | [6](../verification/vectors/D02-F04-A01.jsonl) |
+| D02-F04-A05 | [corporate action status and effective date reconciliation](https://thefintechbuilder.com/corporate-actions-and-security-master-data/point-in-time-universe/corporate-action-status-and-effective-date-reconciliation/) | `reconcile_corporate_action` | [92](../verification/vectors/D02-F04-A05.jsonl) |
+
 ## Read a replay
 
 Use `cargo run --locked -p tfb-verification`. [Source](../verification/src/main.rs)

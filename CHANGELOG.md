@@ -1,5 +1,9 @@
 # Changelog
 
+## tfb-actions 0.1.0
+
+Split and dividend adjustments, historical constituents and event reconciliation. See the [package guide](crates/tfb-actions/README.md).
+
 ## tfb-ta 0.1.0
 
 Candlestick patterns, confirmed pivots and rolling support and resistance. See the [package guide](crates/tfb-ta/README.md).
