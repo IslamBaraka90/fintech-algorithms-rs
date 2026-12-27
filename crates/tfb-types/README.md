@@ -2,10 +2,12 @@
 
 Shared price, trade and bar types with validation for The Fintech Builder.
 
-## Install from GitHub
+[crates.io](https://crates.io/crates/tfb-types) · [API reference](https://docs.rs/tfb-types/latest/tfb_types/) · [Source](https://github.com/IslamBaraka90/fintech-algorithms-rs/tree/main/crates/tfb-types)
+
+## Install
 
 ```sh
-cargo add tfb-types --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+cargo add tfb-types
 ```
 
 Rust 1.85 or later. Cargo uses `tfb_types` as the Rust import name. The library is written in safe Rust.

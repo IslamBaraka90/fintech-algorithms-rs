@@ -5,11 +5,11 @@
 
 **Three Rust libraries for checking market data and computing technical indicators.** Trace a corrected price from its original timestamp to its effect on a signal. Each package can be added separately. All calculations, tests and examples run in Rust.
 
-| Package | What you get | Start here |
-|---|---|---|
-| [tfb-types](crates/tfb-types) | Instrument and series identity, price basis, timestamps, trades, quotes, bars and errors | [Checked inputs](crates/tfb-types/README.md#validate-inputs) |
-| [tfb-market-data](crates/tfb-market-data) | Eight algorithms for bars, data quality, revisions and corporate actions | [Market data guide](crates/tfb-market-data/README.md) |
-| [tfb-indicators](crates/tfb-indicators) | Eight indicators with aligned batch results and resettable streams | [Indicator conventions](crates/tfb-indicators/README.md#conventions) |
+| Package | What you get | API reference | Examples |
+|---|---|---|---|
+| [tfb-types](https://crates.io/crates/tfb-types) | Instrument and series identity, price basis, timestamps, trades, quotes, bars and errors | [docs.rs](https://docs.rs/tfb-types/latest/tfb_types/) | [Checked inputs](crates/tfb-types/README.md#validate-inputs) |
+| [tfb-market-data](https://crates.io/crates/tfb-market-data) | Eight algorithms for bars, data quality, revisions and corporate actions | [docs.rs](https://docs.rs/tfb-market-data/latest/tfb_market_data/) | [Market data guide](crates/tfb-market-data/README.md) |
+| [tfb-indicators](https://crates.io/crates/tfb-indicators) | Eight indicators with aligned batch results and resettable streams | [docs.rs](https://docs.rs/tfb-indicators/latest/tfb_indicators/) | [Indicator conventions](crates/tfb-indicators/README.md#conventions) |
 
 ## Run the three-day replay
 
@@ -35,12 +35,12 @@ The second row uses future information. [Read the Rust replay](verification/src/
 From the directory containing your project's `Cargo.toml`, choose the packages you need.
 
 ```sh
-cargo add tfb-indicators --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
-cargo add tfb-market-data --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
-cargo add tfb-types --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+cargo add tfb-indicators
+cargo add tfb-market-data
+cargo add tfb-types
 ```
 
-Use Rust 1.85 or later. Git dependencies use the branch head at first resolution. Commit your application's `Cargo.lock` or pin the tested revision with `--rev`. Both algorithm crates depend on `tfb-types`. Add it directly when importing it by name.
+Use Rust 1.85 or later. Both algorithm crates depend on `tfb-types`. Add it directly when importing it by name. Commit your application's `Cargo.lock` to keep the same dependency versions across builds.
 
 ```rust
 use tfb_indicators::sma;

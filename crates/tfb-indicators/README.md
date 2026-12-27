@@ -2,10 +2,12 @@
 
 Streaming and batch SMA, EMA, Wilder RMA, MACD, RSI, true range, ATR and Bollinger Bands.
 
-## Install from GitHub
+[crates.io](https://crates.io/crates/tfb-indicators) · [API reference](https://docs.rs/tfb-indicators/latest/tfb_indicators/) · [Source](https://github.com/IslamBaraka90/fintech-algorithms-rs/tree/main/crates/tfb-indicators)
+
+## Install
 
 ```sh
-cargo add tfb-indicators --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+cargo add tfb-indicators
 ```
 
 Rust 1.85 or later. Cargo uses `tfb_indicators` as the Rust import name. The library is written in safe Rust.

@@ -1,8 +1,8 @@
-# First release guide
+# Publishing and maintaining the Rust libraries
 
 GitHub stores the code, documentation and review history. **crates.io** is where Cargo finds a package by name. **docs.rs** builds searchable API documentation after a registry upload. One GitHub repository can serve all three packages.
 
-The current GitHub workflow only tests and packages code. A push or tag never uploads a crate. Only the three commands in step 4 publish to crates.io.
+The GitHub workflow runs tests and packages code. Only the three commands in step 4 upload to crates.io. The first release uses version `0.1.0`. For later releases, start with step 6 and substitute the new version throughout this guide. Never republish a version that already exists.
 
 ## 1. Get the repository
 
@@ -83,7 +83,7 @@ You can share the [repository README](https://github.com/IslamBaraka90/fintech-a
 
 After publication, [docs.rs builds documentation automatically](https://docs.rs/about/builds). Wait for each build and check it before announcing the registry links. If a build fails, open its build log, reproduce the issue locally, fix it and publish a patch if needed.
 
-| Package | Future API link for this release | Install after publication |
+| Package | Versioned API reference | Installation |
 |---|---|---|
 | tfb-types | [docs.rs/tfb-types/0.1.0](https://docs.rs/tfb-types/0.1.0/tfb_types/) | `cargo add tfb-types@0.1.0` |
 | tfb-market-data | [docs.rs/tfb-market-data/0.1.0](https://docs.rs/tfb-market-data/0.1.0/tfb_market_data/) | `cargo add tfb-market-data@0.1.0` |

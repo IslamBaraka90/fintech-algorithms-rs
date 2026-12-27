@@ -2,10 +2,12 @@
 
 Session-aware bars, quote quality, trade reconciliation and point-in-time market data.
 
-## Install from GitHub
+[crates.io](https://crates.io/crates/tfb-market-data) · [API reference](https://docs.rs/tfb-market-data/latest/tfb_market_data/) · [Source](https://github.com/IslamBaraka90/fintech-algorithms-rs/tree/main/crates/tfb-market-data)
+
+## Install
 
 ```sh
-cargo add tfb-market-data --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+cargo add tfb-market-data
 ```
 
 Rust 1.85 or later. Cargo uses `tfb_market_data` as the Rust import name. The library is written in safe Rust.
