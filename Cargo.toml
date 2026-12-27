@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "verification"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.85"
+version = "0.1.0"
+license = "MIT"
+homepage = "https://thefintechbuilder.com"
+repository = "https://github.com/IslamBaraka90/fintech-algorithms-rs"
+authors = ["The Fintech Builder"]
+
+[workspace.dependencies]
+tfb-types = { path = "crates/tfb-types", version = "0.1.0" }
+tfb-market-data = { path = "crates/tfb-market-data", version = "0.1.0" }
+tfb-indicators = { path = "crates/tfb-indicators", version = "0.1.0" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+chrono = { version = "0.4.40", default-features = false, features = ["std"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"

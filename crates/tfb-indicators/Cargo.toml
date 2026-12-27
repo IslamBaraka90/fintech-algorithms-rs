@@ -1,0 +1,23 @@
+[package]
+name = "tfb-indicators"
+description = "Streaming and batch SMA, EMA, Wilder RMA, MACD, RSI, true range, ATR and Bollinger Bands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+readme = "README.md"
+keywords = ["finance", "fintech", "indicators", "technical-analysis", "trading"]
+categories = ["finance", "algorithms"]
+
+[dependencies]
+tfb-types.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

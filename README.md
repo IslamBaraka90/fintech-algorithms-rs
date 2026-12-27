@@ -1,0 +1,70 @@
+# The Fintech Builder · Rust
+
+[![Rust checks](https://github.com/IslamBaraka90/fintech-algorithms-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/IslamBaraka90/fintech-algorithms-rs/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-257766)](LICENSE)
+
+**Three Rust libraries for checking market data and computing technical indicators.** Trace a corrected price from its original timestamp to its effect on a signal. Each package can be added separately. All calculations, tests and examples run in Rust.
+
+| Package | What you get | Start here |
+|---|---|---|
+| [tfb-types](crates/tfb-types) | Instrument and series identity, price basis, timestamps, trades, quotes, bars and errors | [Checked inputs](crates/tfb-types/README.md#validate-inputs) |
+| [tfb-market-data](crates/tfb-market-data) | Eight algorithms for bars, data quality, revisions and corporate actions | [Market data guide](crates/tfb-market-data/README.md) |
+| [tfb-indicators](crates/tfb-indicators) | Eight indicators with aligned batch results and resettable streams | [Indicator conventions](crates/tfb-indicators/README.md#conventions) |
+
+## Run the three-day replay
+
+Install [Rust](https://rustup.rs/) and Git. From a terminal run
+
+```sh
+git clone https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+cd fintech-algorithms-rs
+cargo run --locked -p tfb-verification
+```
+
+A synthetic rule checks whether the third close exceeds the three-day average. A correction to day two arrives on day five.
+
+| Information used | Three closes | SMA | Hypothetical day-four decision |
+|---|---|---:|---|
+| Available on day three | 100, 105, 101 | 102 | No order |
+| Revised history on day five | 100, 96, 101 | 99 | Order at 102 |
+
+The second row uses future information. [Read the Rust replay](verification/src/main.rs) to see how the two timestamps prevent this. The example is educational. It simulates a single decision and sends no orders.
+
+## Add a package to your own Rust project
+
+From the directory containing your project's `Cargo.toml`, choose the packages you need.
+
+```sh
+cargo add tfb-indicators --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+cargo add tfb-market-data --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+cargo add tfb-types --git https://github.com/IslamBaraka90/fintech-algorithms-rs.git
+```
+
+Use Rust 1.85 or later. Git dependencies use the branch head at first resolution. Commit your application's `Cargo.lock` or pin the tested revision with `--rev`. Both algorithm crates depend on `tfb-types`. Add it directly when importing it by name.
+
+```rust
+use tfb_indicators::sma;
+
+fn main() -> Result<(), tfb_indicators::Error> {
+    let output = sma(&[100.0, 105.0, 101.0], 3)?;
+    assert_eq!(output, [None, None, Some(102.0)]);
+    Ok(())
+}
+```
+
+## Verify the implementation
+
+```sh
+cargo test --workspace --locked
+cargo test --locked --test parity
+cargo doc --no-deps --locked -p tfb-market-data --open
+```
+
+The fourth workspace member, `tfb-verification`, holds the replay and cross-language fixtures. It is private to the build and cannot be published to the registry. The public libraries contain only Rust code and their own tests, examples and documentation.
+
+- [All 16 algorithms, article links and compatibility boundaries](docs/ALGORITHMS.md)
+- [Where the 87 reference cases came from](verification/README.md)
+- [First release on crates.io and documentation sharing](docs/PUBLISHING.md)
+- [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE)
+
+Built for [The Fintech Builder](https://thefintechbuilder.com). The data is synthetic. The trade policy and indicator conventions are explicit so that results can be checked against other implementations.
